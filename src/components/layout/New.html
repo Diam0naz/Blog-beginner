@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Post - The Future of Web Development</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      // Sample blog posts data
+      const blogPosts = [
+        {
+          id: 1,
+          title: "The Future of Web Development",
+          author: "Sarah Chen",
+          date: "March 15, 2024",
+          readTime: "8 min read",
+          category: "Technology",
+          excerpt:
+            "Exploring the latest trends and technologies shaping the future of web development, from AI integration to progressive web apps.",
+          content: `
+                    <p class="mb-6 text-lg leading-relaxed text-gray-700">The landscape of web development is evolving at an unprecedented pace. As we move further into 2024, several key trends are reshaping how we build and interact with web applications.</p>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 mt-8">AI-Powered Development Tools</h2>
+                    <p class="mb-6 text-gray-700 leading-relaxed">Artificial Intelligence is revolutionizing the development process. From code completion to automated testing, AI tools are becoming indispensable for modern developers. GitHub Copilot and similar tools are just the beginning of this transformation.</p>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 mt-8">Progressive Web Apps (PWAs)</h2>
+                    <p class="mb-6 text-gray-700 leading-relaxed">PWAs continue to bridge the gap between web and native applications. With improved offline capabilities and native-like experiences, they're becoming the go-to solution for businesses looking to reach users across all platforms.</p>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 mt-8">WebAssembly and Performance</h2>
+                    <p class="mb-6 text-gray-700 leading-relaxed">WebAssembly is opening new possibilities for web applications, allowing developers to run high-performance code in browsers. This technology is particularly exciting for gaming, image processing, and complex computational tasks.</p>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 mt-8">The Rise of Edge Computing</h2>
+                    <p class="mb-6 text-gray-700 leading-relaxed">Edge computing is bringing processing power closer to users, reducing latency and improving user experiences. This shift is particularly important for real-time applications and IoT devices.</p>
+                    
+                    <p class="mb-6 text-gray-700 leading-relaxed">As we look ahead, it's clear that web development will continue to evolve rapidly. Staying current with these trends and technologies will be crucial for developers who want to build the next generation of web experiences.</p>
+                `,
+          image:
+            "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          tags: ["Web Development", "AI", "PWA", "WebAssembly"],
+        },
+        {
+          id: 2,
+          title: "Mastering React Hooks",
+          author: "Mike Johnson",
+          date: "March 12, 2024",
+          readTime: "6 min read",
+          category: "React",
+          excerpt:
+            "A comprehensive guide to understanding and effectively using React Hooks in your applications.",
+          content: `
+                    <p class="mb-6 text-lg leading-relaxed text-gray-700">React Hooks have fundamentally changed how we write React components. Let's explore the most important hooks and how to use them effectively.</p>
+                    
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 mt-8">useState Hook</h2>
+                    <p class="mb-6 text-gray-700 leading-relaxed">The useState hook is the foundation of state management in functional components. It allows you to add state to functional components without converting them to class components.</p>
+                `,
+          image:
+            "https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          tags: ["React", "Hooks", "JavaScript"],
+        },
+        {
+          id: 3,
+          title: "CSS Grid vs Flexbox",
+          author: "Emma Davis",
+          date: "March 10, 2024",
+          readTime: "5 min read",
+          category: "CSS",
+          excerpt:
+            "Understanding when to use CSS Grid versus Flexbox for your layout needs.",
+          content: `
+                    <p class="mb-6 text-lg leading-relaxed text-gray-700">Both CSS Grid and Flexbox are powerful layout systems, but they serve different purposes. Understanding when to use each one is crucial for effective web design.</p>
+                `,
+          image:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          tags: ["CSS", "Layout", "Design"],
+        },
+      ];
+
+      function BlogApp() {
+        const [currentView, setCurrentView] = useState("list");
+        const [selectedPost, setSelectedPost] = useState(null);
+
+        const handleReadMore = (post) => {
+          setSelectedPost(post);
+          setCurrentView("single");
+        };
+
+        const handleBackToList = () => {
+          setCurrentView("list");
+          setSelectedPost(null);
+        };
+
+        return (
+          <div className="min-h-screen bg-gray-50">
+            {currentView === "list" ? (
+              <BlogList posts={blogPosts} onReadMore={handleReadMore} />
+            ) : (
+              <SingleBlogPost post={selectedPost} onBack={handleBackToList} />
+            )}
+          </div>
+        );
+      }
+
+      function BlogList({ posts, onReadMore }) {
+        return (
+          <div className="max-w-4xl mx-auto px-4 py-12">
+            <header className="text-center mb-12">
+              <h1 className="text-4xl font-bold text-gray-900 mb-4">
+                Tech Blog
+              </h1>
+              <p className="text-xl text-gray-600">
+                Latest insights and tutorials
+              </p>
+            </header>
+
+            <div className="space-y-8">
+              {posts.map((post) => (
+                <article
+                  key={post.id}
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                  <div className="md:flex">
+                    <div className="md:w-1/3">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-48 md:h-full object-cover"
+                      />
+                    </div>
+                    <div className="md:w-2/3 p-8">
+                      <div className="flex items-center mb-4">
+                        <span className="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">
+                          {post.category}
+                        </span>
+                        <span className="text-gray-500 text-sm ml-4">
+                          {post.readTime}
+                        </span>
+                      </div>
+
+                      <h2 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-600 transition-colors">
+                        {post.title}
+                      </h2>
+
+                      <p className="text-gray-600 mb-4 leading-relaxed">
+                        {post.excerpt}
+                      </p>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                            {post.author
+                              .split(" ")
+                              .map((n) => n[0])
+                              .join("")}
+                          </div>
+                          <div className="ml-3">
+                            <p className="text-sm font-medium text-gray-900">
+                              {post.author}
+                            </p>
+                            <p className="text-sm text-gray-500">{post.date}</p>
+                          </div>
+                        </div>
+
+                        <button
+                          onClick={() => onReadMore(post)}
+                          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                          Read More →
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      function SingleBlogPost({ post, onBack }) {
+        if (!post) return null;
+
+        return (
+          <div className="max-w-4xl mx-auto px-4 py-8">
+            <button
+              onClick={onBack}
+              className="flex items-center text-blue-600 hover:text-blue-800 mb-8 font-medium transition-colors">
+              ← Back to Blog
+            </button>
+
+            <article className="bg-white rounded-xl shadow-lg overflow-hidden">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="w-full h-64 md:h-80 object-cover"
+              />
+
+              <div className="p-8 md:p-12">
+                <div className="flex items-center mb-6">
+                  <span className="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">
+                    {post.category}
+                  </span>
+                  <span className="text-gray-500 text-sm ml-4">
+                    {post.readTime}
+                  </span>
+                </div>
+
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">
+                  {post.title}
+                </h1>
+
+                <div className="flex items-center mb-8 pb-8 border-b border-gray-200">
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-lg">
+                    {post.author
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
+                  </div>
+                  <div className="ml-4">
+                    <p className="font-medium text-gray-900">{post.author}</p>
+                    <p className="text-gray-500">{post.date}</p>
+                  </div>
+                </div>
+
+                <div className="prose prose-lg max-w-none">
+                  <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                </div>
+
+                <div className="mt-8 pt-8 border-t border-gray-200">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                    Tags
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<BlogApp />, document.getElementById("root"));
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'96e1e4af8314773d',t:'MTc1NTAyMTg0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
